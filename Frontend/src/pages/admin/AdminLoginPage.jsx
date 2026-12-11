@@ -1,16 +1,17 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  ShieldCheck,
   Mail,
   Lock,
   LogIn,
   Sparkles,
   Store,
+  ArrowLeft,
   AlertCircle,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
+import BrandLogo from '../../components/BrandLogo';
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
@@ -56,98 +57,122 @@ export default function AdminLoginPage() {
   const fillAdminDemo = () => {
     setEmail('admin@campus.edu');
     setPassword('admin123');
-    addToast('Admin credentials filled for store verification!', 'info');
+    addToast('Admin credentials filled!', 'info');
   };
 
   return (
-    <div className="admin-login-wrapper">
-      <div className="auth-card admin-auth-card">
-        <div className="auth-brand-head">
-          <div className="auth-icon-circle admin-icon-circle">
-            <ShieldCheck size={32} />
-          </div>
-          <h2>Student Mart — Admin Portal</h2>
-          <p>Sign in with administrator credentials to manage products & campus orders.</p>
+    <div className="nd-auth-shell">
+      <div>
+        <div className="nd-rainbow-ribbon thick">
+          <div className="nd-r-coral" />
+          <div className="nd-r-marigold" />
+          <div className="nd-r-teal" />
+          <div className="nd-r-sky" />
         </div>
 
-        {isAuthenticated && user?.role !== 'admin' && (
-          <div className="admin-role-warning">
-            <AlertCircle size={18} />
-            <span>
-              Currently signed in as Student (<strong>{user.email}</strong>). Sign in with
-              an Admin account to continue.
-            </span>
-          </div>
-        )}
+        <div className="nd-auth-topbar">
+          <Link to="/">
+            <BrandLogo theme="light" size="sm" />
+          </Link>
+          <Link to="/" className="back-link">
+            <ArrowLeft size={14} />
+            <span>Back to Portal Selection</span>
+          </Link>
+        </div>
+      </div>
 
-        <div
-          className="demo-credentials-banner"
-          onClick={fillAdminDemo}
-          role="button"
-          tabIndex={0}
-        >
-          <div className="demo-banner-content">
-            <div className="demo-banner-title">
-              <Sparkles size={14} />
-              <strong>Quick Admin Demo Login:</strong>
+      <div className="auth-page-container">
+        <div className="auth-card">
+          <div className="auth-brand-head">
+            <div className="auth-role-pill admin-pill">
+              <span className="pill-dot" />
+              <span>Store Operations &amp; Admin</span>
             </div>
+            <h2>Admin Portal Sign In</h2>
             <p>
-              Email: <code>admin@campus.edu</code> | Password: <code>admin123</code>
+              Sign in with administrator credentials to manage products, campus orders,
+              and registered student accounts.
             </p>
           </div>
-          <span className="btn-demo-click">Auto-fill</span>
-        </div>
 
-        <form onSubmit={handleSubmit} className="auth-form">
-          <div className="form-group">
-            <label>
-              <Mail size={14} />
-              <span>Admin Email</span>
-            </label>
-            <input
-              type="email"
-              required
-              placeholder="admin@campus.edu"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </div>
+          {isAuthenticated && user?.role !== 'admin' && (
+            <div className="admin-role-warning">
+              <AlertCircle size={17} />
+              <span>
+                Currently signed in as Student (<strong>{user.email}</strong>). Sign in
+                with Admin credentials below to switch.
+              </span>
+            </div>
+          )}
 
-          <div className="form-group">
-            <label>
-              <Lock size={14} />
-              <span>Admin Password</span>
-            </label>
-            <input
-              type="password"
-              required
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="btn-auth-submit btn-admin-login"
-            disabled={submitting}
+          <div
+            className="demo-credentials-banner"
+            onClick={fillAdminDemo}
+            role="button"
+            tabIndex={0}
           >
-            <LogIn size={16} />
-            <span>{submitting ? 'Authenticating...' : 'Enter Admin Console'}</span>
-          </button>
-        </form>
+            <div className="demo-banner-content">
+              <div className="demo-banner-title">
+                <Sparkles size={14} />
+                <strong>Quick Admin Demo Login</strong>
+              </div>
+              <p>
+                <code>admin@campus.edu</code> · Password: <code>admin123</code>
+              </p>
+            </div>
+            <span className="btn-demo-click">Auto-fill</span>
+          </div>
 
-        <div className="auth-footer-prompt">
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
-            <Link to="/" className="auth-link">
-              <span>← Portal Selection</span>
-            </Link>
+          <form onSubmit={handleSubmit} className="auth-form">
+            <div className="form-group">
+              <label>
+                <Mail size={13} />
+                <span>Admin Email</span>
+              </label>
+              <input
+                type="email"
+                required
+                placeholder="admin@campus.edu"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
+
+            <div className="form-group">
+              <label>
+                <Lock size={13} />
+                <span>Admin Password</span>
+              </label>
+              <input
+                type="password"
+                required
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="btn-auth-submit btn-admin-login"
+              disabled={submitting}
+            >
+              <LogIn size={16} />
+              <span>{submitting ? 'Authenticating...' : 'Enter Admin Console'}</span>
+            </button>
+          </form>
+
+          <div className="auth-footer-prompt">
             <Link to="/store" className="auth-link">
-              <Store size={15} />
-              <span>Student Storefront</span>
+              <Store size={14} />
+              <span>Browse Student Storefront</span>
             </Link>
           </div>
         </div>
+      </div>
+
+      <div className="nd-auth-footer">
+        © {new Date().getFullYear()} Student Mart · Store Operations Console
       </div>
     </div>
   );

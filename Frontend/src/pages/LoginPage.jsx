@@ -1,16 +1,17 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
-  GraduationCap,
   Mail,
   Lock,
   LogIn,
   Sparkles,
   ArrowRight,
+  ArrowLeft,
   Database,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import BrandLogo from '../components/BrandLogo';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -42,7 +43,7 @@ export default function LoginPage() {
       } else {
         navigate('/store');
       }
-    } catch (err) {
+    } catch {
       // error handled in auth context
     } finally {
       setSubmitting(false);
@@ -52,45 +53,49 @@ export default function LoginPage() {
   const fillDemoAccount = () => {
     setEmail('student@campus.edu');
     setPassword('password123');
-    addToast('Demo credentials pre-filled for evaluation!', 'info');
+    addToast('Demo credentials pre-filled!', 'info');
   };
 
   return (
     <div className="auth-page-container">
       <div className="auth-card">
-        {/* Brand Header */}
         <div className="auth-brand-head">
-          <div className="auth-icon-circle">
-            <GraduationCap size={32} />
+          <div className="auth-role-pill">
+            <span className="pill-dot" />
+            <span>Student Portal</span>
           </div>
           <h2>Sign In to Student Mart</h2>
-          <p>Access your saved cards, track orders, and order stationery.</p>
+          <p>Access your saved cards, hostel delivery profile, and campus orders.</p>
         </div>
 
-        {/* Quick Demo Fill Box for Teacher / Student */}
-        <div className="demo-credentials-banner" onClick={fillDemoAccount} role="button" tabIndex={0}>
+        <div
+          className="demo-credentials-banner"
+          onClick={fillDemoAccount}
+          role="button"
+          tabIndex={0}
+        >
           <div className="demo-banner-content">
             <div className="demo-banner-title">
               <Sparkles size={14} />
-              <strong>Teacher / Evaluator Quick Demo Login:</strong>
+              <strong>Quick Demo Student Login</strong>
             </div>
             <p>
-              Click here to auto-fill seeded account: <code>student@campus.edu</code> (Password: <code>password123</code>)
+              <code>student@campus.edu</code> · Password: <code>password123</code>
             </p>
           </div>
-          <span className="btn-demo-click">Click to Auto-fill</span>
+          <span className="btn-demo-click">Auto-fill</span>
         </div>
 
         <form onSubmit={handleSubmit} className="auth-form">
           <div className="form-group">
             <label>
-              <Mail size={14} />
+              <Mail size={13} />
               <span>Student Email</span>
             </label>
             <input
               type="email"
               required
-              placeholder="e.g. rahul@campus.edu"
+              placeholder="rahul@campus.edu"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
@@ -98,7 +103,7 @@ export default function LoginPage() {
 
           <div className="form-group">
             <label>
-              <Lock size={14} />
+              <Lock size={13} />
               <span>Password</span>
             </label>
             <input
@@ -110,31 +115,31 @@ export default function LoginPage() {
             />
           </div>
 
-          <button
-            type="submit"
-            className="btn-auth-submit"
-            disabled={submitting}
-          >
+          <button type="submit" className="btn-auth-submit" disabled={submitting}>
             <LogIn size={16} />
-            <span>{submitting ? 'Verifying with MongoDB...' : 'Sign In to Student Mart'}</span>
+            <span>{submitting ? 'Signing in...' : 'Sign In'}</span>
           </button>
         </form>
 
         <div className="auth-footer-prompt">
           <span>New student on campus? </span>
-          <Link to={`/register${redirect ? `?redirect=${redirect}` : ''}`} className="auth-link">
+          <Link
+            to={`/register${redirect ? `?redirect=${redirect}` : ''}`}
+            className="auth-link"
+          >
             Create an Account <ArrowRight size={14} />
           </Link>
-          <div style={{ marginTop: '0.65rem' }}>
-            <Link to="/" className="auth-link" style={{ fontSize: '0.8rem', color: '#64748b' }}>
-              ← Back to Portal Selection (Student / Admin)
+          <div style={{ marginTop: '0.75rem' }}>
+            <Link to="/" className="auth-link" style={{ fontSize: '0.78rem', color: '#536373' }}>
+              <ArrowLeft size={13} />
+              <span>Back to Portal Selection</span>
             </Link>
           </div>
         </div>
 
         <div className="auth-db-tag">
-          <Database size={13} />
-          <span>Authenticates securely against local/cloud MongoDB</span>
+          <Database size={12} />
+          <span>Authenticated via MongoDB users collection</span>
         </div>
       </div>
     </div>

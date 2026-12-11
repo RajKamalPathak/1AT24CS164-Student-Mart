@@ -64,9 +64,9 @@ export default function AdminDashboardPage() {
 
       {/* KPI Cards */}
       <div className="admin-kpi-grid">
-        <div className="kpi-card">
-          <div className="kpi-icon-box" style={{ background: '#eff6ff', color: '#2563eb' }}>
-            <Package size={22} />
+        <div className="kpi-card pt-notch-card nd-pastel-sky">
+          <div className="kpi-icon-box" style={{ background: '#ffffff', color: '#226EC7', border: '1px solid #C5DDFB' }}>
+            <Package size={21} />
           </div>
           <div>
             <span className="kpi-label">Catalog Products</span>
@@ -74,9 +74,9 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="kpi-card">
-          <div className="kpi-icon-box" style={{ background: '#fef3c7', color: '#d97706' }}>
-            <ClipboardList size={22} />
+        <div className="kpi-card pt-notch-card nd-pastel-marigold">
+          <div className="kpi-icon-box" style={{ background: '#ffffff', color: '#C47D0E', border: '1px solid #F5DAA6' }}>
+            <ClipboardList size={21} />
           </div>
           <div>
             <span className="kpi-label">Total Orders ({stats?.pendingOrders ?? 0} active)</span>
@@ -84,9 +84,9 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="kpi-card">
-          <div className="kpi-icon-box" style={{ background: '#ecfdf5', color: '#059669' }}>
-            <IndianRupee size={22} />
+        <div className="kpi-card pt-notch-card nd-pastel-teal">
+          <div className="kpi-icon-box" style={{ background: '#ffffff', color: '#148275', border: '1px solid #BEE7DE' }}>
+            <IndianRupee size={21} />
           </div>
           <div>
             <span className="kpi-label">Campus Store Revenue</span>
@@ -94,9 +94,9 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="kpi-card">
-          <div className="kpi-icon-box" style={{ background: '#f5f3ff', color: '#7c3aed' }}>
-            <Users size={22} />
+        <div className="kpi-card pt-notch-card nd-pastel-lavender">
+          <div className="kpi-icon-box" style={{ background: '#ffffff', color: '#6948E8', border: '1px solid #D6CBFA' }}>
+            <Users size={21} />
           </div>
           <div>
             <span className="kpi-label">Registered Students</span>

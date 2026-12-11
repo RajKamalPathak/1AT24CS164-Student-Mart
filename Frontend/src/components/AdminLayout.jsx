@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import BrandLogo from './BrandLogo';
 import api from '../services/api';
 
 export default function AdminLayout() {
@@ -52,20 +53,14 @@ export default function AdminLayout() {
   return (
     <div className="app-layout-root admin-portal-root">
       {/* Mobile Admin Bar */}
-      <header className="mobile-header admin-mobile-header">
-        <div className="mobile-brand">
-          <ShieldCheck className="brand-icon" size={24} color="#f59e0b" />
-          <div>
-            <span className="brand-title">Student Mart Admin</span>
-            <span className="brand-subtitle">Store Operations</span>
-          </div>
-        </div>
+      <header className="mobile-header">
+        <BrandLogo theme="light" size="sm" subtitle="Admin" />
         <button
           className="mobile-menu-toggle"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle admin menu"
         >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
+          {isOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </header>
 
@@ -73,26 +68,19 @@ export default function AdminLayout() {
         <div className="sidebar-backdrop" onClick={() => setIsOpen(false)} />
       )}
 
-      {/* Dedicated Admin Sidebar */}
+      {/* Dedicated Admin Sidebar (Nayi Disha #232D4B Navy + Lavender) */}
       <aside className={`app-sidebar admin-sidebar ${isOpen ? 'open' : ''}`}>
         <div className="sidebar-brand-box">
-          <div className="brand-logo-row">
-            <div className="brand-icon-wrapper admin-brand-icon">
-              <ShieldCheck size={26} />
-            </div>
-            <div className="brand-text">
-              <h1 className="brand-name">ADMIN CONSOLE</h1>
-              <p className="brand-tagline">Student Mart Management</p>
-            </div>
-          </div>
+          <BrandLogo theme="dark" size="md" subtitle="Admin" />
+          <p className="brand-tagline">Store Operations &amp; Inventory</p>
 
           <div
             className={`db-status-pill ${
               dbStatus.connected ? 'status-online' : 'status-offline'
             }`}
           >
-            <span className="status-dot"></span>
-            <Database size={13} style={{ marginRight: 4 }} />
+            <span className="status-dot" />
+            <Database size={12} />
             <span>
               {dbStatus.connected ? `MongoDB: ${dbStatus.name}` : 'DB Connecting...'}
             </span>
@@ -100,7 +88,7 @@ export default function AdminLayout() {
         </div>
 
         <nav className="sidebar-nav">
-          <div className="nav-group-label">ADMIN OPERATIONS</div>
+          <div className="nav-group-label">Admin Operations</div>
 
           <NavLink
             to="/admin"
@@ -109,7 +97,7 @@ export default function AdminLayout() {
               `nav-item ${isActive ? 'admin-nav-active' : ''}`
             }
           >
-            <LayoutDashboard size={19} />
+            <LayoutDashboard size={18} />
             <span>Store Overview</span>
           </NavLink>
 
@@ -119,7 +107,7 @@ export default function AdminLayout() {
               `nav-item ${isActive ? 'admin-nav-active' : ''}`
             }
           >
-            <PlusSquare size={19} />
+            <PlusSquare size={18} />
             <span>Add New Product</span>
           </NavLink>
 
@@ -129,8 +117,8 @@ export default function AdminLayout() {
               `nav-item ${isActive ? 'admin-nav-active' : ''}`
             }
           >
-            <Package size={19} />
-            <span>Inventory & Products</span>
+            <Package size={18} />
+            <span>Inventory &amp; Products</span>
           </NavLink>
 
           <NavLink
@@ -139,7 +127,7 @@ export default function AdminLayout() {
               `nav-item ${isActive ? 'admin-nav-active' : ''}`
             }
           >
-            <ClipboardList size={19} />
+            <ClipboardList size={18} />
             <span>Campus Orders</span>
           </NavLink>
 
@@ -149,21 +137,21 @@ export default function AdminLayout() {
               `nav-item ${isActive ? 'admin-nav-active' : ''}`
             }
           >
-            <Users size={19} />
-            <span>Registered Students</span>
+            <Users size={18} />
+            <span>Registered Accounts</span>
           </NavLink>
 
-          <div className="nav-group-label" style={{ marginTop: '1.25rem' }}>
-            STOREFRONT ACCESS
+          <div className="nav-group-label" style={{ marginTop: '1.15rem' }}>
+            Storefront Access
           </div>
 
           <NavLink to="/store" className="nav-item">
-            <Store size={19} />
+            <Store size={18} />
             <span>View Student Store</span>
           </NavLink>
 
           <NavLink to="/" className="nav-item">
-            <ShieldCheck size={19} />
+            <ShieldCheck size={18} />
             <span>Switch Portal</span>
           </NavLink>
         </nav>
@@ -188,9 +176,16 @@ export default function AdminLayout() {
 
       {/* Main Content */}
       <div className="main-viewport-wrapper">
+        <div className="nd-rainbow-ribbon">
+          <div className="nd-r-coral" />
+          <div className="nd-r-marigold" />
+          <div className="nd-r-teal" />
+          <div className="nd-r-sky" />
+        </div>
+
         <div className="campus-ticker-bar admin-top-bar">
           <div className="ticker-content">
-            <span className="ticker-tag admin-tag">ADMIN MODE</span>
+            <span className="ticker-tag admin-tag">Admin Console</span>
             <span className="ticker-text">
               Changes made here update MongoDB <code>student_mart</code> directly and reflect live in the Student Storefront.
             </span>

@@ -9,8 +9,8 @@ import {
   Phone,
   UserPlus,
   ArrowRight,
+  ArrowLeft,
   Database,
-  CheckCircle2,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -54,7 +54,7 @@ export default function RegisterPage() {
       } else {
         navigate('/store');
       }
-    } catch (err) {
+    } catch {
       // handled in context
     } finally {
       setSubmitting(false);
@@ -65,13 +65,14 @@ export default function RegisterPage() {
     <div className="auth-page-container">
       <div className="auth-card register-card-wide">
         <div className="auth-brand-head">
-          <div className="auth-icon-circle">
-            <GraduationCap size={32} />
+          <div className="auth-role-pill">
+            <span className="pill-dot" />
+            <span>New Student Registration</span>
           </div>
           <h2>Create Student Mart Account</h2>
           <p>
-            Register with your student details. Your record will be saved in MongoDB
-            database instantly.
+            Register your campus profile. Your details are stored directly in MongoDB for
+            orders and saved cards.
           </p>
         </div>
 
@@ -79,7 +80,7 @@ export default function RegisterPage() {
           <div className="form-fields-grid">
             <div className="form-group col-span-2">
               <label>
-                <User size={14} />
+                <User size={13} />
                 <span>Full Name *</span>
               </label>
               <input
@@ -93,7 +94,7 @@ export default function RegisterPage() {
 
             <div className="form-group">
               <label>
-                <Mail size={14} />
+                <Mail size={13} />
                 <span>Student Email *</span>
               </label>
               <input
@@ -107,7 +108,7 @@ export default function RegisterPage() {
 
             <div className="form-group">
               <label>
-                <Lock size={14} />
+                <Lock size={13} />
                 <span>Password * (Min 6 chars)</span>
               </label>
               <input
@@ -121,7 +122,7 @@ export default function RegisterPage() {
 
             <div className="form-group">
               <label>
-                <GraduationCap size={14} />
+                <GraduationCap size={13} />
                 <span>Student Roll / ID</span>
               </label>
               <input
@@ -134,7 +135,7 @@ export default function RegisterPage() {
 
             <div className="form-group">
               <label>
-                <Building size={14} />
+                <Building size={13} />
                 <span>Academic Department</span>
               </label>
               <input
@@ -147,7 +148,7 @@ export default function RegisterPage() {
 
             <div className="form-group">
               <label>
-                <Phone size={14} />
+                <Phone size={13} />
                 <span>Phone Number</span>
               </label>
               <input
@@ -160,8 +161,8 @@ export default function RegisterPage() {
 
             <div className="form-group">
               <label>
-                <Building size={14} />
-                <span>Hostel & Room No.</span>
+                <Building size={13} />
+                <span>Hostel &amp; Room No.</span>
               </label>
               <input
                 type="text"
@@ -174,28 +175,33 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          <button
-            type="submit"
-            className="btn-auth-submit"
-            disabled={submitting}
-          >
+          <button type="submit" className="btn-auth-submit" disabled={submitting}>
             <UserPlus size={16} />
             <span>
-              {submitting ? 'Creating account in MongoDB...' : 'Complete Student Registration'}
+              {submitting ? 'Creating account...' : 'Create Student Account'}
             </span>
           </button>
         </form>
 
         <div className="auth-footer-prompt">
           <span>Already registered with Student Mart? </span>
-          <Link to={`/login${redirect ? `?redirect=${redirect}` : ''}`} className="auth-link">
-            Log In Here <ArrowRight size={14} />
+          <Link
+            to={`/login${redirect ? `?redirect=${redirect}` : ''}`}
+            className="auth-link"
+          >
+            Sign In <ArrowRight size={14} />
           </Link>
+          <div style={{ marginTop: '0.75rem' }}>
+            <Link to="/" className="auth-link" style={{ fontSize: '0.78rem', color: '#536373' }}>
+              <ArrowLeft size={13} />
+              <span>Back to Portal Selection</span>
+            </Link>
+          </div>
         </div>
 
         <div className="auth-db-tag">
-          <Database size={13} />
-          <span>New document created in MongoDB <code>users</code> collection</span>
+          <Database size={12} />
+          <span>New document written to MongoDB users collection</span>
         </div>
       </div>
     </div>

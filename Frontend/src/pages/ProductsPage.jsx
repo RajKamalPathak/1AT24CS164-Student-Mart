@@ -20,12 +20,12 @@ import api from '../services/api';
 import { useCart } from '../context/CartContext';
 
 const CATEGORY_ORDER = [
-  { name: 'Notebooks & Paper', icon: BookOpen, color: '#2563eb' },
-  { name: 'Writing & Pens', icon: PenTool, color: '#0891b2' },
-  { name: 'Calculators & Tech', icon: Cpu, color: '#7c3aed' },
-  { name: 'Lab & Engineering', icon: FlaskConical, color: '#059669' },
-  { name: 'Art & Drafting', icon: Palette, color: '#d97706' },
-  { name: 'Study & Dorm', icon: Lamp, color: '#dc2626' },
+  { name: 'Notebooks & Paper', icon: BookOpen, color: '#E86343' },
+  { name: 'Writing & Pens', icon: PenTool, color: '#E89B1E' },
+  { name: 'Calculators & Tech', icon: Cpu, color: '#2E86DE' },
+  { name: 'Lab & Engineering', icon: FlaskConical, color: '#1B998B' },
+  { name: 'Art & Drafting', icon: Palette, color: '#7A5AF8' },
+  { name: 'Study & Dorm', icon: Lamp, color: '#C03B78' },
 ];
 
 export default function ProductsPage() {
@@ -288,6 +288,11 @@ export default function ProductsPage() {
                           alt={product.name}
                           className="product-img"
                           loading="lazy"
+                          onError={(e) => {
+                            e.currentTarget.onerror = null;
+                            e.currentTarget.src =
+                              'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=700&q=80';
+                          }}
                         />
                         {product.badge && (
                           <span className="product-badge-tag">{product.badge}</span>

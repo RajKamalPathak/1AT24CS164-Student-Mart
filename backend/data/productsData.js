@@ -249,7 +249,7 @@ const products = [
     stock: 55,
     rating: 4.7,
     numReviews: 39,
-    image: 'https://images.unsplash.com/photo-1589330694653-dad6bc01cf0e?auto=format&fit=crop&w=700&q=80',
+    image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=700&q=80',
     features: [
       'Precision 1mm metric grid in non-reproducing green',
       'Standardized academic experiment header block',
