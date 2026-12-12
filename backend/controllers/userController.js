@@ -38,7 +38,7 @@ const updateUserProfile = async (req, res) => {
       phone: updatedUser.phone,
       hostelAddress: updatedUser.hostelAddress,
       role: updatedUser.role,
-      message: 'Profile updated successfully in MongoDB!',
+      message: 'Profile updated successfully!',
     });
   } catch (error) {
     console.error('[Update Profile Error]', error);

@@ -39,7 +39,7 @@ export default function AdminOrdersPage() {
           o._id === orderId ? { ...o, orderStatus: res.data.orderStatus } : o
         )
       );
-      addToast(`Order status updated to "${newStatus}" in MongoDB`, 'success');
+      addToast(`Order status updated to "${newStatus}"`, 'success');
     } catch (err) {
       addToast(err.message || 'Failed to update status', 'error');
     }
@@ -51,7 +51,7 @@ export default function AdminOrdersPage() {
         <div>
           <h1 className="page-title">Campus Orders Fulfillment</h1>
           <p className="page-subtitle">
-            Track student orders and update dorm delivery status in MongoDB.
+            Track student orders and update dorm delivery status.
           </p>
         </div>
       </div>
@@ -59,7 +59,7 @@ export default function AdminOrdersPage() {
       {loading ? (
         <div className="loading-state-box">
           <div className="spinner"></div>
-          <p>Loading student orders from MongoDB...</p>
+          <p>Loading student orders...</p>
         </div>
       ) : orders.length === 0 ? (
         <div className="empty-results-box">

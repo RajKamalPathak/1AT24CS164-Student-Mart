@@ -221,7 +221,7 @@ export default function ProductsPage() {
       {loading ? (
         <div className="loading-state-box">
           <div className="spinner"></div>
-          <p>Querying products from MongoDB...</p>
+          <p>Loading products...</p>
         </div>
       ) : groupedSections.length === 0 ? (
         <div className="empty-results-box">

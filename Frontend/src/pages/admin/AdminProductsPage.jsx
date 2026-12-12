@@ -52,7 +52,7 @@ export default function AdminProductsPage() {
   const handleDelete = async (product) => {
     if (
       !window.confirm(
-        `Delete "${product.name}" permanently from MongoDB Student Mart catalog?`
+        `Delete "${product.name}" permanently from the Student Mart catalog?`
       )
     ) {
       return;
@@ -60,7 +60,7 @@ export default function AdminProductsPage() {
 
     try {
       await api.delete(`/products/${product._id}`);
-      addToast(`Deleted "${product.name}" from MongoDB`, 'info');
+      addToast(`Deleted "${product.name}" from catalog`, 'info');
       setProducts((prev) => prev.filter((p) => p._id !== product._id));
     } catch (err) {
       addToast(err.message || 'Error deleting product', 'error');
@@ -86,7 +86,7 @@ export default function AdminProductsPage() {
       setProducts((prev) =>
         prev.map((p) => (p._id === res.data._id ? res.data : p))
       );
-      addToast(`Updated "${res.data.name}" in MongoDB!`, 'success');
+      addToast(`Updated "${res.data.name}"!`, 'success');
       setEditingProduct(null);
     } catch (err) {
       addToast(err.message || 'Failed to update product', 'error');
@@ -101,7 +101,7 @@ export default function AdminProductsPage() {
         <div>
           <h1 className="page-title">Inventory & Catalog Manager</h1>
           <p className="page-subtitle">
-            Manage all {products.length} products stored in MongoDB <code>products</code> collection.
+            Manage all {products.length} products in the Student Mart catalog.
           </p>
         </div>
 
@@ -126,7 +126,7 @@ export default function AdminProductsPage() {
       {loading ? (
         <div className="loading-state-box">
           <div className="spinner"></div>
-          <p>Loading MongoDB inventory...</p>
+          <p>Loading store inventory...</p>
         </div>
       ) : products.length === 0 ? (
         <div className="empty-results-box">
@@ -361,7 +361,7 @@ export default function AdminProductsPage() {
                   disabled={savingEdit}
                 >
                   <Save size={16} />
-                  <span>{savingEdit ? 'Updating...' : 'Save Changes to MongoDB'}</span>
+                  <span>{savingEdit ? 'Saving...' : 'Save Changes'}</span>
                 </button>
                 <button
                   type="button"

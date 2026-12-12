@@ -39,9 +39,7 @@ export default function Layout() {
               <span>© {new Date().getFullYear()} Student Mart</span>
             </div>
             <div className="footer-right">
-              <span>Database: <code>MongoDB (student_mart)</code></span>
-              <span className="footer-divider">·</span>
-              <span>Express API: <code>/api</code></span>
+              <span>Campus Stationery &amp; Hostel Delivery</span>
             </div>
           </div>
         </footer>

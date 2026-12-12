@@ -131,7 +131,7 @@ export default function HomePage() {
             </div>
             <div className="highlight-item">
               <CheckCircle2 size={15} className="highlight-check" />
-              <span>Live MongoDB Inventory</span>
+              <span>Verified Campus Stock</span>
             </div>
           </div>
         </div>
@@ -198,7 +198,7 @@ export default function HomePage() {
         {loading ? (
           <div className="loading-state-box">
             <div className="spinner" />
-            <p>Loading student essentials from MongoDB...</p>
+            <p>Loading student essentials...</p>
           </div>
         ) : (
           <div className="products-grid">
@@ -275,7 +275,7 @@ export default function HomePage() {
           <CreditCard className="perk-banner-icon" size={24} />
           <div>
             <h4>Saved Cards &amp; Student Profiles</h4>
-            <p>Save multiple cards securely in MongoDB for one-tap checkout.</p>
+            <p>Save multiple cards securely for fast one-tap checkout.</p>
           </div>
         </div>
         <div className="perk-banner-item">

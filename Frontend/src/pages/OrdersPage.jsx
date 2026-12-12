@@ -5,11 +5,8 @@ import {
   Calendar,
   CreditCard,
   Building,
-  CheckCircle2,
   Clock,
   ArrowRight,
-  Database,
-  ExternalLink,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
@@ -45,7 +42,7 @@ export default function OrdersPage() {
           <PackageCheck size={48} className="unauth-icon" />
           <h2>Student Login Required</h2>
           <p>
-            Please log in to your student account to view orders recorded in MongoDB.
+            Please sign in to your student account to view your campus orders.
           </p>
           <Link to="/login?redirect=orders" className="btn-browse-mart">
             Sign In to Account
@@ -61,27 +58,23 @@ export default function OrdersPage() {
         <div>
           <h1 className="page-title">My Campus Orders</h1>
           <p className="page-subtitle">
-            All stationery, calculators, and lab gear orders recorded in MongoDB database.
+            Track your stationery, calculator, and hostel delivery orders.
           </p>
-        </div>
-        <div className="orders-db-indicator">
-          <Database size={14} />
-          <span>MongoDB Collection: <code>orders</code></span>
         </div>
       </div>
 
       {loading ? (
         <div className="loading-state-box">
           <div className="spinner"></div>
-          <p>Querying orders from MongoDB...</p>
+          <p>Loading your orders...</p>
         </div>
       ) : orders.length === 0 ? (
         <div className="empty-results-box">
           <PackageCheck size={48} className="empty-icon" />
           <h3>No Orders Placed Yet</h3>
           <p>
-            You haven't ordered any semester supplies yet. Place an order to see it appear
-            in the database!
+            You haven't ordered any semester supplies yet. Place an order to track its
+            delivery status here.
           </p>
           <Link to="/products" className="btn-browse-mart" style={{ marginTop: '1rem' }}>
             <span>Browse Products</span>

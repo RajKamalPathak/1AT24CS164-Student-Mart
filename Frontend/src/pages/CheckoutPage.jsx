@@ -9,7 +9,6 @@ import {
   Lock,
   ArrowLeft,
   PlusCircle,
-  Database,
   Banknote,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -111,7 +110,7 @@ export default function CheckoutPage() {
     e.preventDefault();
 
     if (!isAuthenticated) {
-      addToast('Please login to place an order and save your records in MongoDB', 'info');
+      addToast('Please sign in to place your order', 'info');
       navigate('/login?redirect=checkout');
       return;
     }
@@ -135,7 +134,7 @@ export default function CheckoutPage() {
         cardLast4: card.last4,
         cardHolder: card.cardHolder,
         cardType: card.cardType,
-        status: 'Authorized via MongoDB Saved Card',
+        status: 'Authorized via Saved Card',
       };
     } else if (paymentMethod === 'new-card') {
       const cleanNum = newCard.cardNumber.replace(/\D/g, '');
@@ -212,8 +211,8 @@ export default function CheckoutPage() {
       clearCart();
       addToast(
         cardSaved
-          ? 'Order placed & card saved in MongoDB!'
-          : 'Order placed successfully & saved in MongoDB!',
+          ? 'Order placed & card saved to your account!'
+          : 'Order placed successfully!',
         'success'
       );
       navigate('/orders', { state: { newOrderPlaced: true, orderId: res.data._id } });
@@ -245,10 +244,6 @@ export default function CheckoutPage() {
           <ArrowLeft size={16} />
           <span>Back to Cart</span>
         </Link>
-        <div className="db-sync-badge">
-          <Database size={13} />
-          <span>MongoDB Transaction Safe</span>
-        </div>
       </div>
 
       <div className="checkout-header">
@@ -357,8 +352,8 @@ export default function CheckoutPage() {
             <div className="card-section-title">
               <CreditCard size={18} className="title-icon" />
               <div>
-                <h3>Credit Card & Payment Method</h3>
-                <p>Saved in MongoDB `cards` collection for your student profile.</p>
+                <h3>Credit Card &amp; Payment Method</h3>
+                <p>Select a saved card or pay with a new card or cash on delivery.</p>
               </div>
             </div>
 
@@ -404,7 +399,7 @@ export default function CheckoutPage() {
             {paymentMethod === 'saved-card' && savedCards.length > 0 && (
               <div className="saved-cards-selection">
                 <label className="section-micro-label">
-                  Choose a saved card stored in your MongoDB account:
+                  Choose one of your saved cards:
                 </label>
                 <div className="cards-radio-grid">
                   {savedCards.map((card) => (
@@ -578,7 +573,7 @@ export default function CheckoutPage() {
                         }
                       />
                       <span>
-                        Save this card to MongoDB for seamless future semester checkouts
+                        Save this card for faster future checkouts
                       </span>
                     </label>
                   </div>
@@ -655,7 +650,7 @@ export default function CheckoutPage() {
             >
               <Lock size={16} />
               <span>
-                {submitting ? 'Connecting to MongoDB...' : `Place Order (₹${totalAmount})`}
+                {submitting ? 'Placing Order...' : `Place Order (₹${totalAmount})`}
               </span>
             </button>
 

@@ -42,7 +42,7 @@ export default function AdminDashboardPage() {
     return (
       <div className="loading-state-box">
         <div className="spinner"></div>
-        <p>Loading store metrics from MongoDB...</p>
+        <p>Loading store overview...</p>
       </div>
     );
   }

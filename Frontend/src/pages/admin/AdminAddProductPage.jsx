@@ -80,7 +80,7 @@ export default function AdminAddProductPage() {
         stock: Number(formData.stock || 0),
       });
 
-      addToast(`"${formData.name}" added to MongoDB & live in Student Store!`, 'success');
+      addToast(`"${formData.name}" published to Student Mart!`, 'success');
       navigate('/admin/products');
     } catch (err) {
       addToast(err.message || 'Failed to add product', 'error');
@@ -95,7 +95,7 @@ export default function AdminAddProductPage() {
         <div>
           <h1 className="page-title">Add New Product to Student Mart</h1>
           <p className="page-subtitle">
-            Publish new stationery, calculators, or campus gear directly into MongoDB.
+            Publish new stationery, calculators, or campus gear to the storefront.
           </p>
         </div>
         <button
@@ -246,7 +246,7 @@ export default function AdminAddProductPage() {
           <div className="form-actions-bar">
             <button type="submit" className="btn-admin-primary" disabled={submitting}>
               <Save size={16} />
-              <span>{submitting ? 'Saving to MongoDB...' : 'Publish Product to Store'}</span>
+              <span>{submitting ? 'Publishing...' : 'Publish Product to Store'}</span>
             </button>
           </div>
         </form>

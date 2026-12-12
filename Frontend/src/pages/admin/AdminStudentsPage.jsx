@@ -25,7 +25,7 @@ export default function AdminStudentsPage() {
 
   const handleDeleteCustomer = async (targetUser) => {
     const confirmed = window.confirm(
-      `Are you sure you want to delete customer account "${targetUser.name}" (${targetUser.email})?\n\nThis will permanently remove the account and its saved cards from MongoDB.`
+      `Are you sure you want to delete customer account "${targetUser.name}" (${targetUser.email})?\n\nThis will permanently remove the account and its saved cards.`
     );
     if (!confirmed) return;
 
@@ -33,7 +33,7 @@ export default function AdminStudentsPage() {
     try {
       const res = await api.delete(`/admin/users/${targetUser._id}`);
       setUsers((prev) => prev.filter((u) => u._id !== targetUser._id));
-      addToast(res.data?.message || 'Customer account deleted from MongoDB', 'info');
+      addToast(res.data?.message || 'Customer account deleted', 'info');
     } catch (err) {
       addToast(err.message || 'Failed to delete customer account', 'error');
     } finally {
@@ -47,7 +47,7 @@ export default function AdminStudentsPage() {
         <div>
           <h1 className="page-title">Registered Accounts</h1>
           <p className="page-subtitle">
-            Manage customer (student) and administrator accounts stored in MongoDB <code>users</code> collection.
+            Manage registered student and administrator accounts.
           </p>
         </div>
       </div>
@@ -55,7 +55,7 @@ export default function AdminStudentsPage() {
       {loading ? (
         <div className="loading-state-box">
           <div className="spinner"></div>
-          <p>Fetching user accounts from MongoDB...</p>
+          <p>Loading registered accounts...</p>
         </div>
       ) : (
         <div className="admin-table-card">

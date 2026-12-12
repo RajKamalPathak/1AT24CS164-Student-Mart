@@ -7,11 +7,9 @@ import {
   Sparkles,
   ArrowRight,
   ArrowLeft,
-  Database,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import BrandLogo from '../components/BrandLogo';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -135,11 +133,6 @@ export default function LoginPage() {
               <span>Back to Portal Selection</span>
             </Link>
           </div>
-        </div>
-
-        <div className="auth-db-tag">
-          <Database size={12} />
-          <span>Authenticated via MongoDB users collection</span>
         </div>
       </div>
     </div>

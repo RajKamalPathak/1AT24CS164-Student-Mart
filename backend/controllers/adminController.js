@@ -71,7 +71,7 @@ const deleteStudentAccount = async (req, res) => {
     await targetUser.deleteOne();
 
     res.json({
-      message: `Customer account (${targetUser.email}) deleted from MongoDB`,
+      message: `Customer account (${targetUser.email}) deleted`,
     });
   } catch (error) {
     console.error('[Admin Delete User Error]', error);

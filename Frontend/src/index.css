@@ -6,7 +6,7 @@
 
 :root {
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-mono: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
   /* Nayi Disha Warm Paper & Ink Palette */
   --body-color: #faf7f2;
@@ -103,6 +103,10 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-main);
 }
 
+strong, b {
+  font-weight: 500;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -125,7 +129,8 @@ img {
 }
 
 code {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-weight: 500;
 }
 
 .sr-only {
@@ -1163,9 +1168,10 @@ code {
 }
 
 .current-price {
-  font-size: 1.15rem;
-  font-weight: 600;
+  font-size: 1.125rem;
+  font-weight: 500;
   color: var(--text-main);
+  font-variant-numeric: tabular-nums;
 }
 
 .original-price {
@@ -1649,9 +1655,10 @@ code {
 }
 
 .modal-price {
-  font-size: 1.45rem;
-  font-weight: 600;
+  font-size: 1.4rem;
+  font-weight: 500;
   color: var(--text-main);
+  font-variant-numeric: tabular-nums;
 }
 
 .modal-original-price {
@@ -2055,9 +2062,10 @@ code {
 }
 
 .grand-total {
-  font-size: 1.35rem;
-  font-weight: 600;
+  font-size: 1.32rem;
+  font-weight: 500;
   color: var(--text-main);
+  font-variant-numeric: tabular-nums;
 }
 
 .summary-tax-note {
@@ -2407,10 +2415,11 @@ code {
 }
 
 .card-number-display {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 0.96rem;
   font-weight: 500;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--text-main);
   margin-bottom: 0.4rem;
 }
@@ -2468,9 +2477,11 @@ code {
 }
 
 .visual-card-number {
-  font-family: var(--font-mono);
-  font-size: 1.1rem;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  font-size: 1.08rem;
+  letter-spacing: 0.12em;
 }
 
 .visual-card-bottom {
@@ -2837,9 +2848,11 @@ code {
 }
 
 .card-num-row {
-  font-family: var(--font-mono);
-  font-size: 1.1rem;
-  letter-spacing: 0.12em;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  font-size: 1.08rem;
+  letter-spacing: 0.1em;
   margin-bottom: 1.2rem;
 }
 
@@ -2864,7 +2877,9 @@ code {
 
 .exp-val {
   font-size: 0.86rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
 }
 
 .card-actions-strip {
@@ -2997,9 +3012,10 @@ code {
 }
 
 .order-id-code {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--text-main);
 }
 
@@ -3032,9 +3048,10 @@ code {
 }
 
 .order-total-val {
-  font-size: 1.2rem;
-  font-weight: 600;
+  font-size: 1.18rem;
+  font-weight: 500;
   color: var(--text-main);
+  font-variant-numeric: tabular-nums;
 }
 
 .order-meta-grid {

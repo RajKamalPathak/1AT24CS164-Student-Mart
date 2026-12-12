@@ -10,13 +10,9 @@ import {
   GraduationCap,
   Save,
   Trash2,
-  CheckCircle2,
   PlusCircle,
-  Database,
   Lock,
   Star,
-  ShieldCheck,
-  AlertCircle,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -191,7 +187,7 @@ export default function AccountPage() {
         isDefault: cardForm.isDefault,
       });
 
-      addToast('Card saved successfully to MongoDB cards collection!', 'success');
+      addToast('Card saved to your account!', 'success');
       setShowAddCard(false);
       setCardForm({
         cardHolder: user?.name || '',
@@ -203,31 +199,29 @@ export default function AccountPage() {
       });
       fetchCards();
     } catch (err) {
-      addToast(err.message || 'Error saving card to database', 'error');
+      addToast(err.message || 'Error saving card', 'error');
     } finally {
       setSavingCard(false);
     }
   };
 
-  // Delete Card from MongoDB
   const handleDeleteCard = async (cardId) => {
-    if (!window.confirm('Are you sure you want to delete this saved card from MongoDB?')) {
+    if (!window.confirm('Are you sure you want to remove this saved card?')) {
       return;
     }
     try {
       await api.delete(`/cards/${cardId}`);
-      addToast('Card removed from MongoDB database', 'info');
+      addToast('Card removed from your account', 'info');
       fetchCards();
     } catch (err) {
       addToast(err.message || 'Error removing card', 'error');
     }
   };
 
-  // Set Default Card in MongoDB
   const handleSetDefault = async (cardId) => {
     try {
       await api.put(`/cards/${cardId}/default`);
-      addToast('Default card updated in MongoDB!', 'success');
+      addToast('Default payment card updated!', 'success');
       fetchCards();
     } catch (err) {
       addToast(err.message || 'Error setting default card', 'error');
@@ -264,13 +258,8 @@ export default function AccountPage() {
         <div>
           <h1 className="page-title">Student Account Management</h1>
           <p className="page-subtitle">
-            Manage your personal academic details, security password, and stored credit cards.
+            Manage your personal academic details, security password, and saved cards.
           </p>
-        </div>
-
-        <div className="db-sync-badge">
-          <Database size={14} />
-          <span>MongoDB Synchronized</span>
         </div>
       </div>
 
@@ -309,8 +298,7 @@ export default function AccountPage() {
               <div>
                 <h2 className="tab-title">Student Profile Details</h2>
                 <p className="tab-desc">
-                  Update your name, roll number, hostel room, and contact info. Changes
-                  are written immediately to MongoDB <code>users</code> collection.
+                  Update your name, roll number, hostel room, and contact information.
                 </p>
               </div>
               <div className="active-user-badge">
@@ -428,14 +416,9 @@ export default function AccountPage() {
                 >
                   <Save size={16} />
                   <span>
-                    {savingProfile ? 'Writing to MongoDB...' : 'Save Changes to MongoDB'}
+                    {savingProfile ? 'Saving Changes...' : 'Save Profile Changes'}
                   </span>
                 </button>
-
-                <div className="db-notice-tag">
-                  <CheckCircle2 size={14} />
-                  <span>Updates reflected live if checked via MongoDB Compass</span>
-                </div>
               </div>
             </form>
           </div>
@@ -450,13 +433,12 @@ export default function AccountPage() {
               <div>
                 <h2 className="tab-title">Change Account Password</h2>
                 <p className="tab-desc">
-                  Update your security credentials. Your password will be securely hashed
-                  with bcrypt before writing to MongoDB.
+                  Update your account password to keep your student profile secure.
                 </p>
               </div>
               <div className="security-icon-tag">
-                <Lock size={16} />
-                <span>Bcrypt Salt: 10 Rounds</span>
+                <Lock size={15} />
+                <span>Encrypted Security</span>
               </div>
             </div>
 
@@ -528,7 +510,7 @@ export default function AccountPage() {
                 >
                   <Save size={16} />
                   <span>
-                    {updatingPassword ? 'Updating Password...' : 'Update Password in Database'}
+                    {updatingPassword ? 'Updating Password...' : 'Update Password'}
                   </span>
                 </button>
               </div>
@@ -545,7 +527,7 @@ export default function AccountPage() {
               <div>
                 <h2 className="tab-title">Saved Credit & Debit Cards</h2>
                 <p className="tab-desc">
-                  Store and manage cards in MongoDB <code>cards</code> collection for quick checkout.
+                  Save and manage your credit or debit cards for quick campus checkout.
                 </p>
               </div>
 
@@ -563,8 +545,8 @@ export default function AccountPage() {
             {showAddCard && (
               <div className="add-card-section">
                 <div className="add-card-header">
-                  <h3>Enter Card Details to Store in MongoDB</h3>
-                  <p>Card number will be masked (•••• •••• •••• 1234) for security.</p>
+                  <h3>Add a New Payment Card</h3>
+                  <p>Card numbers are masked (•••• •••• •••• 1234) for your protection.</p>
                 </div>
 
                 <form onSubmit={handleAddCardSubmit} className="add-card-form">
@@ -663,7 +645,7 @@ export default function AccountPage() {
                       disabled={savingCard}
                     >
                       <Save size={16} />
-                      <span>{savingCard ? 'Saving to Database...' : 'Save Card to MongoDB'}</span>
+                      <span>{savingCard ? 'Saving Card...' : 'Save Card'}</span>
                     </button>
                     <button
                       type="button"
@@ -681,15 +663,15 @@ export default function AccountPage() {
             {loadingCards ? (
               <div className="loading-state-box">
                 <div className="spinner"></div>
-                <p>Retrieving cards from MongoDB...</p>
+                <p>Loading your saved cards...</p>
               </div>
             ) : cards.length === 0 ? (
               <div className="empty-cards-box">
                 <CreditCard size={44} className="empty-icon" />
-                <h3>No Cards Saved in Database</h3>
+                <h3>No Saved Cards Yet</h3>
                 <p>
-                  You don't have any cards stored yet. Click "Add New Card" above to save
-                  a student card to MongoDB!
+                  You haven't saved any cards yet. Click "Add New Card" above to add one
+                  for faster checkout.
                 </p>
                 <button
                   className="btn-add-card-toggle"
@@ -753,7 +735,7 @@ export default function AccountPage() {
                         <button
                           className="btn-card-delete"
                           onClick={() => handleDeleteCard(card._id)}
-                          title="Delete card from MongoDB"
+                          title="Remove card"
                           aria-label="Delete card"
                         >
                           <Trash2 size={14} />
@@ -764,19 +746,6 @@ export default function AccountPage() {
                 ))}
               </div>
             )}
-
-            {/* Note for Teacher */}
-            <div className="teacher-verification-card">
-              <Database size={18} className="verification-icon" />
-              <div>
-                <strong>MongoDB Teacher Verification:</strong>
-                <p>
-                  All card records are stored in the <code>cards</code> collection in MongoDB
-                  with a reference to the student's <code>user._id</code>. You can open MongoDB Compass
-                  or mongo shell and inspect the <code>cards</code> collection directly.
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       )}

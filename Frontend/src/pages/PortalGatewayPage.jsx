@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ShoppingBag,
@@ -8,34 +7,14 @@ import {
   ClipboardList,
   Users,
   ArrowRight,
-  Database,
   LogIn,
   CheckCircle2,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import BrandLogo from '../components/BrandLogo';
-import api from '../services/api';
 
 export default function PortalGatewayPage() {
   const { user, isAuthenticated } = useAuth();
-  const [dbStatus, setDbStatus] = useState({ connected: false, name: 'student_mart' });
-
-  useEffect(() => {
-    const checkDb = async () => {
-      try {
-        const res = await api.get('/health');
-        if (res.data?.database) {
-          setDbStatus({
-            connected: res.data.database.status === 'Connected',
-            name: res.data.database.name || 'student_mart',
-          });
-        }
-      } catch {
-        setDbStatus({ connected: false, name: 'connecting...' });
-      }
-    };
-    checkDb();
-  }, []);
 
   const isAdminLoggedIn = isAuthenticated && user?.role === 'admin';
   const isStudentLoggedIn = isAuthenticated && user?.role === 'student';
@@ -66,20 +45,28 @@ export default function PortalGatewayPage() {
 
         <header className="nd-gateway-topbar">
           <BrandLogo theme="dark" size="md" />
-          <div
-            className={`db-status-pill ${
-              dbStatus.connected ? 'status-online' : 'status-offline'
-            }`}
-            style={{ marginTop: 0 }}
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.45rem',
+              fontSize: '0.75rem',
+              color: '#d6e2ee',
+              backgroundColor: '#24425E',
+              padding: '0.3rem 0.8rem',
+              borderRadius: '9999px',
+            }}
           >
-            <span className="status-dot" />
-            <Database size={12} />
-            <span>
-              {dbStatus.connected
-                ? `MongoDB: ${dbStatus.name}`
-                : 'Connecting to MongoDB...'}
-            </span>
-          </div>
+            <span
+              style={{
+                width: '6px',
+                height: '6px',
+                borderRadius: '50%',
+                backgroundColor: '#E89B1E',
+              }}
+            />
+            Campus Store &amp; Supplies
+          </span>
         </header>
 
         <div className="nd-gateway-hero-body">
@@ -179,7 +166,7 @@ export default function PortalGatewayPage() {
               <ul className="portal-features-list">
                 <li>
                   <PlusSquare size={15} />
-                  <span>Add new products &amp; edit MongoDB inventory</span>
+                  <span>Add new products &amp; manage store inventory</span>
                 </li>
                 <li>
                   <ClipboardList size={15} />
@@ -217,7 +204,7 @@ export default function PortalGatewayPage() {
         <div className="gateway-footer-inner">
           <BrandLogo theme="light" size="sm" />
           <span>
-            © {new Date().getFullYear()} Student Mart · Full-Stack MERN Campus Commerce
+            © {new Date().getFullYear()} Student Mart · Campus Stationery &amp; Essentials
           </span>
         </div>
       </footer>

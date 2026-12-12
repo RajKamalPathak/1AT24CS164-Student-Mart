@@ -12,45 +12,23 @@ import {
   Menu,
   X,
   Sparkles,
-  Database,
   Building2,
   ShieldCheck,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import BrandLogo from './BrandLogo';
-import api from '../services/api';
 
 export default function Sidebar() {
   const { user, logout, isAuthenticated } = useAuth();
   const { totalItems } = useCart();
   const [isOpen, setIsOpen] = useState(false);
-  const [dbStatus, setDbStatus] = useState({ connected: false, name: 'student_mart' });
   const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
     setIsOpen(false);
   }, [location.pathname]);
-
-  useEffect(() => {
-    const checkDb = async () => {
-      try {
-        const res = await api.get('/health');
-        if (res.data && res.data.database) {
-          setDbStatus({
-            connected: res.data.database.status === 'Connected',
-            name: res.data.database.name || 'student_mart',
-          });
-        }
-      } catch {
-        setDbStatus({ connected: false, name: 'connecting...' });
-      }
-    };
-    checkDb();
-    const interval = setInterval(checkDb, 30000);
-    return () => clearInterval(interval);
-  }, []);
 
   const handleLogout = () => {
     logout();
@@ -86,21 +64,6 @@ export default function Sidebar() {
         <div className="sidebar-brand-box">
           <BrandLogo theme="light" size="md" />
           <p className="brand-tagline">Campus Stationery &amp; Lab Essentials</p>
-
-          <div
-            className={`db-status-pill ${
-              dbStatus.connected ? 'status-online' : 'status-offline'
-            }`}
-            title="Live MongoDB verification status"
-          >
-            <span className="status-dot" />
-            <Database size={12} />
-            <span>
-              {dbStatus.connected
-                ? `MongoDB: ${dbStatus.name}`
-                : 'Connecting to MongoDB...'}
-            </span>
-          </div>
         </div>
 
         <nav className="sidebar-nav">

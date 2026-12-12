@@ -57,7 +57,7 @@ export const AuthProvider = ({ children }) => {
       setToken(data.token);
       localStorage.setItem('student_token', data.token);
       localStorage.setItem('student_user', JSON.stringify(data));
-      addToast('Student account created successfully in MongoDB!', 'success');
+      addToast('Student account created successfully!', 'success');
       return data;
     } catch (err) {
       addToast(err.message, 'error');
@@ -81,7 +81,7 @@ export const AuthProvider = ({ children }) => {
       const updated = { ...user, ...res.data };
       setUser(updated);
       localStorage.setItem('student_user', JSON.stringify(updated));
-      addToast('Profile changes saved to MongoDB database!', 'success');
+      addToast('Profile changes saved!', 'success');
       return updated;
     } catch (err) {
       addToast(err.message, 'error');
@@ -95,7 +95,7 @@ export const AuthProvider = ({ children }) => {
         currentPassword,
         newPassword,
       });
-      addToast('Password updated successfully in database!', 'success');
+      addToast('Password updated successfully!', 'success');
       return res.data;
     } catch (err) {
       addToast(err.message, 'error');

@@ -10,7 +10,6 @@ import {
   UserPlus,
   ArrowRight,
   ArrowLeft,
-  Database,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -71,8 +70,8 @@ export default function RegisterPage() {
           </div>
           <h2>Create Student Mart Account</h2>
           <p>
-            Register your campus profile. Your details are stored directly in MongoDB for
-            orders and saved cards.
+            Register your campus profile. Your details are saved securely for fast
+            checkout, hostel delivery, and saved cards.
           </p>
         </div>
 
@@ -197,11 +196,6 @@ export default function RegisterPage() {
               <span>Back to Portal Selection</span>
             </Link>
           </div>
-        </div>
-
-        <div className="auth-db-tag">
-          <Database size={12} />
-          <span>New document written to MongoDB users collection</span>
         </div>
       </div>
     </div>

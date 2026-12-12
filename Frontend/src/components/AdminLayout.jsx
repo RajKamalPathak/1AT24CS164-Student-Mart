@@ -9,41 +9,21 @@ import {
   Store,
   LogOut,
   ShieldCheck,
-  Database,
   Menu,
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import BrandLogo from './BrandLogo';
-import api from '../services/api';
 
 export default function AdminLayout() {
   const { user, logout } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
-  const [dbStatus, setDbStatus] = useState({ connected: false, name: 'student_mart' });
   const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
     setIsOpen(false);
   }, [location.pathname]);
-
-  useEffect(() => {
-    const checkDb = async () => {
-      try {
-        const res = await api.get('/health');
-        if (res.data?.database) {
-          setDbStatus({
-            connected: res.data.database.status === 'Connected',
-            name: res.data.database.name || 'student_mart',
-          });
-        }
-      } catch {
-        setDbStatus({ connected: false, name: 'offline' });
-      }
-    };
-    checkDb();
-  }, []);
 
   const handleLogout = () => {
     logout();
@@ -68,23 +48,11 @@ export default function AdminLayout() {
         <div className="sidebar-backdrop" onClick={() => setIsOpen(false)} />
       )}
 
-      {/* Dedicated Admin Sidebar (Nayi Disha #232D4B Navy + Lavender) */}
+      {/* Dedicated Admin Sidebar */}
       <aside className={`app-sidebar admin-sidebar ${isOpen ? 'open' : ''}`}>
         <div className="sidebar-brand-box">
           <BrandLogo theme="dark" size="md" subtitle="Admin" />
           <p className="brand-tagline">Store Operations &amp; Inventory</p>
-
-          <div
-            className={`db-status-pill ${
-              dbStatus.connected ? 'status-online' : 'status-offline'
-            }`}
-          >
-            <span className="status-dot" />
-            <Database size={12} />
-            <span>
-              {dbStatus.connected ? `MongoDB: ${dbStatus.name}` : 'DB Connecting...'}
-            </span>
-          </div>
         </div>
 
         <nav className="sidebar-nav">
@@ -187,7 +155,7 @@ export default function AdminLayout() {
           <div className="ticker-content">
             <span className="ticker-tag admin-tag">Admin Console</span>
             <span className="ticker-text">
-              Changes made here update MongoDB <code>student_mart</code> directly and reflect live in the Student Storefront.
+              Catalog, stock, and order updates publish directly to the Student Storefront.
             </span>
           </div>
         </div>
