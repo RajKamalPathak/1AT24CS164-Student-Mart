@@ -7,7 +7,7 @@ const connectDB = async () => {
 
     const isCloudDB =
       mongoURI.includes('mongodb+srv://') ||
-      mongoURI.includes('aivencloud.com') ||
+      mongoURI.includes('mongodb.net') ||
       mongoURI.includes('ssl=true') ||
       mongoURI.includes('tls=true');
 
@@ -16,13 +16,13 @@ const connectDB = async () => {
     });
 
     console.log(
-      `[MongoDB Connected] Mode: ${isCloudDB ? 'Cloud (Aiven / Atlas)' : 'Local'} | Host: ${conn.connection.host} | DB: ${conn.connection.name}`
+      `[MongoDB Connected] Mode: ${isCloudDB ? 'Cloud (MongoDB Atlas)' : 'Local'} | Host: ${conn.connection.host} | DB: ${conn.connection.name}`
     );
     return conn;
   } catch (error) {
     console.error(`[MongoDB Connection Error] ${error.message}`);
     console.error(
-      'Check that local MongoDB is running or verify your Aiven MONGO_URI in environment variables.'
+      'Check that local MongoDB is running or verify your MongoDB Atlas MONGO_URI and Network Access (0.0.0.0/0).'
     );
     return null;
   }
